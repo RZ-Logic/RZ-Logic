@@ -1,0 +1,3 @@
+### AI coding usage
+
+[![tokens 30d](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/tokens-30d.svg)](https://github.com/RZ-Logic/token-history) [![spend 30d](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/api-equiv-30d.svg)](https://github.com/RZ-Logic/token-history) [![claude vs codex](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/split-30d.svg)](https://github.com/RZ-Logic/token-history) [![streak](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/streak.svg)](https://github.com/RZ-Logic/token-history) [![viberank](https://www.viberank.app/api/badge/RZ-Logic)](https://www.viberank.app/profile/RZ-Logic)
