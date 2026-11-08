@@ -1,3 +1,11 @@
+<div align="center">
+
 ### AI coding usage
 
-[![tokens 30d](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/tokens-30d.svg)](https://github.com/RZ-Logic/token-history) [![spend 30d](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/api-equiv-30d.svg)](https://github.com/RZ-Logic/token-history) [![claude vs codex](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/split-30d.svg)](https://github.com/RZ-Logic/token-history) [![streak](https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/streak.svg)](https://github.com/RZ-Logic/token-history) [![viberank](https://www.viberank.app/api/badge/RZ-Logic)](https://www.viberank.app/profile/RZ-Logic)
+<a href="https://github.com/RZ-Logic/token-history"><img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-tokens-30d.svg" alt="tokens over the last 30 days"> <img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-api-30d.svg" alt="API-equivalent value over the last 30 days"> <img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-streak.svg" alt="active-day streak"></a>
+
+<a href="https://github.com/RZ-Logic/token-history"><img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/day/pixel-tokens.svg" width="880" alt="Daily token usage over the last 30 days: Claude Code and Codex"></a>
+
+<a href="https://www.viberank.app/profile/RZ-Logic"><img src="https://www.viberank.app/api/badge/RZ-Logic" alt="viberank all-time rank"></a>
+
+</div>
