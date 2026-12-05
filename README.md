@@ -20,7 +20,7 @@
 
 ### AI coding usage
 
-<a href="https://www.viberank.app/profile/RZ-Logic"><img src="https://www.viberank.app/api/badge/RZ-Logic?style=v2&range=week" width="344" alt="Viberank rank this week"></a> &nbsp; <a href="https://www.viberank.app/profile/RZ-Logic"><img src="https://www.viberank.app/api/badge/RZ-Logic?style=v2&range=30d" width="278" alt="Viberank rank over the last 30 days"></a>
+<a href="https://www.viberank.app/profile/RZ-Logic"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.viberank.app%2Fapi%2Fv2%2Fstanding%2FRZ-Logic&amp;query=%24.rank&amp;prefix=%23&amp;label=viberank%20this%20week&amp;labelColor=0b0a09&amp;color=ff6b1a&amp;style=flat" width="296" alt="Viberank rank this week on the Ranked board"></a> &nbsp; <a href="https://www.viberank.app/profile/RZ-Logic"><img src="https://www.viberank.app/api/badge/RZ-Logic?style=v2&range=30d" width="278" alt="Viberank rank over the last 30 days"></a>
 
 <a href="https://github.com/RZ-Logic/token-history"><img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-tokens-30d.svg" alt="tokens over the last 30 days"> <img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-api-30d.svg" alt="API-equivalent value over the last 30 days"> <img src="https://raw.githubusercontent.com/RZ-Logic/token-history/master/charts/badge/pixel-streak.svg" alt="active-day streak"></a>
 
