@@ -20,11 +20,12 @@ OUT = Path(__file__).parent
 # ---------------------------------------------------------------- facts
 # Copied from each repo's public README or evidence file, checked 2026-12-24.
 
-# finagent-os: fixtures/wallet_data.json over fixtures/ledger_data.json, ledger order.
+# finagent-os: fixtures/wallet_data.json over fixtures/ledger_data.json, sorted by name. That is the order
+# workflows/fao_reserve_recon_v1.json walks them in, so it is also the order of the ledger rows.
 # The ledger side is client liabilities, so the ratio is held over owed. ADA's is below zero, so it has no ratio.
-BALANCES = [("BTC", "100.3%", True), ("ETH", "101.3%", True), ("USDC", "100.0%", True),
-            ("USDT", "100.0%", True), ("SOL", "95.0%", False), ("XRP", "100.6%", True),
-            ("ADA", "owed < 0", False)]
+BALANCES = [("ADA", "owed < 0", False), ("BTC", "100.3%", True), ("ETH", "101.3%", True),
+            ("SOL", "95.0%", False), ("USDC", "100.0%", True), ("USDT", "100.0%", True),
+            ("XRP", "100.6%", True)]
 # finagent-os: docs/evidence/cutover-2026-11-09.md, step 12, in plain words. The ledger's own event names, in order:
 # STARTED, ASSET_RECONCILED seven times, HITL_REQUESTED, NOTIFICATION_SENT, HITL_APPROVAL_RECORDED, HITL_RESOLVED, COMMITTED.
 LEDGER = (["Run started"] + [f"{a} checked" + ("" if ok else ", escalated") for a, _, ok in BALANCES]
@@ -294,7 +295,8 @@ def replay():
         y = round(183 + i * 12.3, 1)
         hot = "escalated" in row
         b.append(f.at(T_ROW[i], t(642, y, f"{i + 1:02d}", "mono", 10.4, MUTE) + t(665, y, row, "mono", 10.4, EMBER_T if hot else (TEXT if i > 7 else SOFT))))
-    b.append(f.at(T_ROW[-1], line("M752,310.5 H758 V331 H752", TEXT, .5) + t(765, 324.5, "both or neither", "sans", 11, MUTE)))
+    # Not "both or neither": a run whose agent or starter was switched off is approved but never committed (migration 0019, step 16).
+    b.append(f.at(T_ROW[-1], line("M752,310.5 H758 V331 H752", TEXT, .5) + t(765, 324.5, "one transaction", "sans", 11, MUTE)))
     return svg(W, H, "".join(b), "FinAgent OS: the account that started the run cannot approve it", REPLAY_ALT, "".join(f.css))
 
 
@@ -311,13 +313,13 @@ def replay_phone():
         body = t(x, 285, a, "mono", 12.5, SOFT if ok else TEXT, "middle") + t(x, 302, v.replace(" ", ""), "mono", 10.8, MUTE if ok else EMBER_T, "middle")
         b.append(f.at(T_ROW[i + 1], body))
         if not ok:
-            d = f"M{x},310 C{x},{hy} {hx + 60},{hy} {hx + 13},{hy}"
+            d = f"M{x},310 V{hy - 13}" if x == hx else f"M{x},310 C{x},{hy} {hx - 62},{hy} {hx - 13},{hy}"
             b.append(f.at(3.0, line(d, EMBER, .8, 1.3)) + f.travel(3.0, HOLD, d, EMBER, 2.6))
     # one trunk down the left; each account joins it on a branch of its own
     ys = [430, 482, 534]
-    top = f"V400 C32,372 88,{hy} {hx - 12},{hy}"
+    top = f"V414 Q32,400 46,400 H{hx - 14} Q{hx},400 {hx},{hy + 12}"
     b += [line(f"M32,{ys[-1] - 14} {top}", TEXT, .2, 1.3), idle(hx, hy, 11),
-          f.at(HOLD, checkpoint(hx, hy, 11) + cap(24, 335, "HELD FOR TWO", MUTE, 10.5) + cap(24, 349, "APPROVALS", MUTE, 10.5))]
+          f.at(HOLD, checkpoint(hx, hy, 11) + cap(hx + 36, hy - 3, "HELD FOR TWO", MUTE, 10.5) + cap(hx + 36, hy + 11, "APPROVALS", MUTE, 10.5))]
     for i, (who, role, sec, verdict, code) in enumerate(ACTORS):
         y, col = ys[i], EMBER_T if i == 0 else TEXT
         b += [line(f"M33,{y} H71" if i == 0 else f"M32,{y - 14} Q32,{y} 46,{y} H71", TEXT, .2, 1.3), person(78, y, 7)]
